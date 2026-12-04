@@ -2,3 +2,6 @@ flask
 flask-cors
 gunicorn
 python-dotenv
+requests>=2.32,<3
+firebase-admin>=7,<8
+cryptography>=43
