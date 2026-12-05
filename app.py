@@ -53,6 +53,13 @@ def submit_appointment():
         traceback.print_exc()
         return jsonify({"success": False, "error": str(e)}), 500
 
+from integration_gateway import enabled, attach_vera
+if enabled():
+    attach_vera(app)
+
+if __name__ == "__main__" and enabled():
+    os.execvp("gunicorn", ["gunicorn", "--bind", "0.0.0.0:" + os.getenv("PORT", "10000"), "--workers", "1", "--threads", "4", "--timeout", "90", "app:app"])
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5050))
     app.run(host="0.0.0.0", port=port)

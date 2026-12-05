@@ -1,0 +1,398 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VERA Nexus</title><style>
+:root{color-scheme:light;--navy:#182e4b;--gold:#a58a55;--muted:#64748b;--bg:#eef1f5}*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#fff,#e1e6ee);font:16px system-ui,sans-serif;color:var(--navy);min-height:100dvh}main{max-width:580px;margin:auto;padding:24px 20px 110px}header{display:flex;align-items:center;gap:14px;margin-bottom:22px}.logo{font-size:36px;font-weight:800;color:#203752;letter-spacing:-5px;line-height:1}.brand{letter-spacing:5px;font-weight:650;font-size:23px}small,.muted{color:var(--muted);font-size:13px}.hero{background:radial-gradient(ellipse at 50% 22%,#6e829e,#203753 64%,#101f36);color:white;border-radius:28px;padding:30px 18px;text-align:center;box-shadow:0 14px 32px #17283b25}.orb{width:126px;height:126px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid #c7d7ee;box-shadow:0 0 32px #c1d4ff55,inset 0 0 28px #a6bfdd55;background:radial-gradient(circle,#e8eff8,#7b94b6);color:#152d4d;font-size:72px;font-weight:700;letter-spacing:-10px;padding-right:9px}.hero h1{font-size:24px;font-weight:500;margin:0 0 8px}.hero p{color:#d4deed;font-size:14px}.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:48px}.wave i{width:3px;border-radius:4px;background:#d8e7f9;height:10px}.active .wave i{animation:wave 1.1s infinite alternate}.wave i:nth-child(2n){height:24px;animation-delay:.15s}.wave i:nth-child(3n){height:35px;animation-delay:.3s}@keyframes wave{to{transform:scaleY(.35)}}.card{border:1px solid #cfd7e2;background:#ffffffdf;border-radius:20px;padding:17px;margin-top:15px;box-shadow:0 4px 12px #19314d08}h2{font-size:18px;margin:0 0 12px}p{line-height:1.6}input,textarea{width:100%;padding:12px;border:1px solid #c7d2df;border-radius:11px;background:#fff;font:inherit;color:var(--navy);margin:5px 0 10px}button{font:inherit;font-weight:600;border:0;border-radius:13px;padding:13px 17px;background:#203754;color:white;cursor:pointer}button.secondary{background:#e6ebf2;color:#203754}button.danger{background:#b8484d}button.accept{background:#327c68}button:disabled{opacity:.4;cursor:default}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#f8fafcfa;border-top:1px solid #d7dfe9;padding:9px 8px calc(12px + env(safe-area-inset-bottom));gap:6px}.nav button{font-size:13px;background:transparent;color:#53647b;padding:13px 16px}.nav button.sel{background:#e4eaf1;color:#162d49}.entry{border-bottom:1px solid #e0e6ed;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.entry:last-child{border:0}.entry b{font-size:13px;color:#866a3c;display:block;margin-bottom:4px}.error{color:#9a2a36;white-space:pre-wrap}.hero .error{color:#ffc3c7}#transcript{max-height:320px;overflow:auto}.hidden,[hidden]{display:none!important}.task{display:flex;gap:10px;align-items:flex-start}.task input{width:auto;margin-top:5px}.task span{flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:#667}.time{font-variant-numeric:tabular-nums} .pill{display:inline-block;border:1px solid #cbb98f;border-radius:50px;padding:5px 12px;font-size:12px;color:#8f7544}
+.orb{width:144px;height:144px;padding:0;overflow:hidden}.orb img{width:100%;height:100%;object-fit:cover;display:block}body{background:linear-gradient(160deg,#f9fafc 5%,#dce4ee 90%);font-size:15px}main{padding:20px 16px 104px}header{gap:10px;margin-bottom:16px}.logo{width:62px;height:58px;flex-shrink:0}.logo svg{width:100%;height:100%}.brand{font-size:26px;letter-spacing:6px}.overview{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#637e9b,#213a57 53%,#0c1c33 100%);padding:27px 17px 22px;border:1px solid #a5b4c8;border-radius:28px}.hero:before{content:"";position:absolute;inset:auto -28% -100px;height:190px;border-radius:50%;border-top:1px solid #8da9c2;transform:rotate(-14deg);pointer-events:none;opacity:.4}.hero>*{position:relative}.orb{width:clamp(155px,43vw,215px);height:clamp(155px,43vw,215px);border:2px solid #dbe7f6;box-shadow:0 0 26px #a6c9f3aa,0 0 3px #f8dcac}.heroLabel{font-size:12px;letter-spacing:3px;color:#c7d5e7;margin:6px 0 10px}.hero h1{font-size:22px}.hero .time{font-size:22px;margin:8px}.wave{height:37px}.wave i{background:linear-gradient(#fff,#92b5db)}.hero .error{font-size:13px;margin:8px 0}.hero .error:empty{display:none}.primaryCall button{min-height:48px}.tools button{font-size:12px;padding:10px 7px;background:#dae5f4dc}.card{padding:18px;border-radius:22px;border-color:#d7e0ea;background:#fcfdffeb}h2{font-size:17px;letter-spacing:.4px}input,textarea,select{font:inherit}select{border:1px solid #c7d2df;border-radius:10px;background:white;color:#203754;padding:10px;width:100%}.formrow{display:grid;grid-template-columns:1fr 1.5fr;gap:9px}.formrow label{font-size:12px;color:#64748b;min-width:0}.formrow input{font-size:13px}.counts{display:flex;gap:12px;margin-bottom:14px}.counts>div{flex:1;background:#edf2f7;border-radius:14px;padding:14px;display:grid;gap:3px}.counts strong{font-size:26px}.task{display:block}.taskTop{display:flex;gap:8px;align-items:flex-start}.taskTop span{flex:1}.taskMeta{font-size:12px;color:#64748b;margin:8px 0 3px 26px}.task .actions button{padding:8px;font-size:12px}.nav button{flex:1;max-width:140px}.nav button.sel{background:#dbe5ef}.pill{border-color:#c8b88d;background:#f5f1e8;color:#80693f}.pill.ok{border-color:#9bbcae;background:#e7f4ed;color:#30644f}#incoming{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 37%,#607c98,#1b344e 55%,#0d1b31);color:#fff;overflow:auto;padding:28px 20px;text-align:center} .incomingInner{max-width:480px;margin:0 auto;min-height:90%;display:flex;flex-direction:column;align-items:center;justify-content:center}.incomingLogo{font-size:38px;letter-spacing:8px;font-weight:600}.incomingInner small{color:#cfdae8}.incomingPortrait{width:clamp(170px,58vw,255px);aspect-ratio:1;border-radius:50%;border:2px solid #dbe7f6;box-shadow:0 0 35px #91bee0aa;background-size:cover;background-position:center;margin:30px auto 20px}.incomingInner h1{font-size:29px;margin:16px 0 0}.incomingInner p{margin:10px;max-width:100%;overflow-wrap:anywhere}.incomingActions{display:flex;width:100%;justify-content:space-evenly;margin:20px 0 35px}.incomingActions>div{display:grid;gap:12px}.incomingActions button{width:72px;height:72px;border-radius:50%;font-size:30px;box-shadow:0 5px 20px #0004;border:1px solid #ffffff66}.incomingActions .danger{transform:rotate(135deg)}#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 30%,white,#e3e8ef 80%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#162d49}.splashMark{width:min(65vw,270px)}.splashTitle{font-size:38px;font-weight:650}.splashSub{letter-spacing:3px;margin:10px 0 55px}.spinner{width:36px;height:36px;border:3px solid #ccd6e3;border-top-color:#a68c55;border-radius:50%;animation:spin .8s linear infinite;margin-bottom:15px}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner,.active .wave i{animation:none}}
+/* VERA original workspace, independent of legacy task publishing. */
+.vera-desk{color:#172d47}.desk-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 18px}.desk-kicker{font-size:10px;font-weight:700;letter-spacing:2px;color:#73869b}.desk-head h1{font-size:29px;font-weight:650;margin:5px 0;letter-spacing:-.6px}.desk-head p{font-size:12px;color:#65758a;margin:0}.desk-add{border-radius:50%;width:46px;height:46px;font-size:28px;font-weight:400;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#2e4966,#14283e);box-shadow:0 5px 12px #132b4028}.desk-hero{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;background:radial-gradient(ellipse at 6% 0%,#627b96,#243e59 52%,#12253c);color:#f9fbff;border:1px solid #9cadc2;border-radius:24px;padding:19px;box-shadow:0 12px 26px #192b4c1c}.desk-avatar{width:62px;height:62px;overflow:hidden;border:1px solid #e0eaf8;border-radius:50%;box-shadow:0 0 14px #8bb3d9}.desk-avatar img{width:100%;height:100%;object-fit:cover}.desk-hero .desk-kicker{color:#c7d6e9;font-size:9px}.desk-hero h2{font-size:18px;letter-spacing:0;margin:6px 0}.desk-hero p{font-size:12px;line-height:1.65;color:#d9e4ef;margin:0}.desk-hero button{grid-column:1/-1;background:linear-gradient(100deg,#f2f5f9,#dae4f0);color:#1c3650;font-size:14px;padding:13px 8px;border-radius:14px}.desk-hero button span{margin-right:5px}.desk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#f7f9fc;border:1px solid #dce4ee;border-radius:20px;margin:16px 0 25px;padding:13px 8px}.desk-stats>div{display:grid;gap:6px;text-align:center}.desk-stats>div+div{border-left:1px solid #d9e1eb}.desk-stats small{font-size:11px;color:#6a7b8e}.desk-stats strong{font-size:25px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}.desk-stats>div:nth-child(2) strong{color:#9c7841}.desk-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.desk-section-head h2{margin:0;font-size:19px}.desk-link{background:none;color:#546e88;padding:6px;font-size:12px}.desk-filters{display:flex;gap:4px;padding:4px;background:#dce4ed;border-radius:13px}.desk-filters button{flex:1;background:transparent;color:#5a6d82;border-radius:10px;padding:9px 4px;font-size:13px}.desk-filters button.selected{background:#fdfdff;color:#1a334d;box-shadow:0 2px 5px #19355114}.desk-search{background:#f9fbfd;border:1px solid #d3dce7;border-radius:12px;margin:13px 0 4px;font-size:14px}.desk-item{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;padding:15px 12px;margin:10px 0;background:#fbfcfe;border:1px solid #d9e2ed;border-radius:18px}.desk-item.urgent{border-left:3px solid #b19662}.desk-item.closed{background:#edf2f6}.desk-check{width:32px;height:32px;padding:0;border-radius:50%;background:#edf2f8;color:#536e86;border:1px solid #ccd7e4;font-size:18px}.desk-check[aria-pressed="true"]{background:#d9e9df;border-color:#c1d9c9;color:#397052}.desk-item-title{font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;margin:3px 0 7px}.desk-item.closed .desk-item-title{text-decoration:line-through;color:#6a7b8c}.desk-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#6a7b8d}.desk-item-meta span:first-child{background:#e9eff6;color:#486582;border-radius:7px;padding:4px 7px}.desk-item.urgent .desk-item-meta span:first-child{background:#f1e8d7;color:#856431}.desk-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.desk-item-actions button{font-size:11px;border-radius:9px;padding:8px 9px;background:#e9eff5;color:#415c77}.desk-item-actions button:first-child{background:#213c58;color:white}.desk-empty{text-align:center;padding:35px 15px;margin:12px 0;background:#f7f9fc;border:1px dashed #b9c8d9;border-radius:19px}.desk-empty strong{display:block;font-size:16px;margin-bottom:8px}.desk-empty p{font-size:12px;color:#6b7c90}.desk-footnote{font-size:11px;color:#6a7b8e;line-height:1.6;margin:17px 4px}.desk-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:580px;max-height:90dvh;overflow:auto;border:1px solid #c5d2e0;border-radius:25px 25px 0 0;background:#f8fafc;color:#172d47;padding:24px 20px max(24px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #13283e35}.desk-dialog::backdrop{background:#0c1e35a0}.desk-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.desk-sheet-head h2{margin:0;font-size:20px}.desk-close{background:#e5ebf2;color:#314c65;font-size:24px;padding:0;width:36px;height:36px;border-radius:50%}.desk-dialog label{font-size:12px;color:#526982;display:block;margin:10px 0 5px}.desk-dialog input,.desk-dialog textarea,.desk-dialog select{margin-top:0}.desk-save{width:100%;margin-top:12px;background:linear-gradient(125deg,#31516f,#172c45);border-radius:13px}.desk-dialog textarea{resize:vertical}
+</style><style>
+#cloud .cloud-banner{background:linear-gradient(120deg,#152b43,#203b56);color:#f6f7fa;border-color:#9f8459}
+#cloud .cloud-banner .muted{color:#cbd7e3}
+#cloud .cloud-kicker{margin:0 0 .45rem;color:#e2c890;letter-spacing:.16em;font-size:.76rem}
+#cloud .cloud-banner h1{margin:0;font-size:clamp(1.5rem,6vw,2.1rem)}
+#cloud .cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.65rem;margin:0 0 1rem}
+#cloud .cloud-grid div{padding:.7rem;background:#eef2f6;border:1px solid #dce3ea;border-radius:.75rem;min-width:0}
+#cloud .cloud-grid dt{color:#455c72;font-size:.85rem}
+#cloud .cloud-grid dd{margin:.2rem 0 0;color:#1c3550;font-weight:650;overflow-wrap:anywhere}
+#cloud .cloud-entry{margin:.45rem 0;overflow-wrap:anywhere}
+#cloud .cloud-entry p{margin:.3rem 0;color:#455c72}
+#cloud button{min-height:44px}
+@media(max-width:390px){.nav button{min-width:0;padding-inline:.28rem;font-size:.85rem}}
+</style>
+</head><body><main><header><div class="logo"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="vleft" x2=".8" y2="1"><stop stop-color="#08182f"/><stop offset="1" stop-color="#486588"/></linearGradient><linearGradient id="vright" x2=".7" y2="1"><stop stop-color="#fafbff"/><stop offset=".55" stop-color="#a7b3c4"/><stop offset="1" stop-color="#e9edf3"/></linearGradient></defs><circle cx="50" cy="46" r="39" fill="none" stroke="#b9a06e" stroke-width="1.2" stroke-dasharray="116 129" transform="rotate(-65 50 46)"/><path fill="url(#vleft)" d="M8 23h22c10 0 15 6 21 17l9 16-15 24z"/><path fill="url(#vright)" d="M45 80 69 34c4-7 10-11 20-11h8L65 73c-3 5-9 7-20 7z"/><path d="M45 80 89 34" stroke="#c2a16b" stroke-width="2"/><g stroke="#36516e" stroke-linecap="round" stroke-width="2.5"><path d="M38 13v5M44 9v13M50 5v21M56 9v13M62 13v5"/></g></svg></div><div><div class="brand">VERA</div><small>NEXUS · AI 主動式語音秘書</small></div></header>
+<div id="splash" role="status"><div class="splashMark"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="sleft" x2=".8" y2="1"><stop stop-color="#08182f"/><stop offset="1" stop-color="#486588"/></linearGradient><linearGradient id="sright" x2=".7" y2="1"><stop stop-color="#fafbff"/><stop offset=".55" stop-color="#a7b3c4"/><stop offset="1" stop-color="#e9edf3"/></linearGradient></defs><circle cx="50" cy="46" r="39" fill="none" stroke="#b9a06e" stroke-width="1.2" stroke-dasharray="116 129" transform="rotate(-65 50 46)"/><path fill="url(#sleft)" d="M8 23h22c10 0 15 6 21 17l9 16-15 24z"/><path fill="url(#sright)" d="M45 80 69 34c4-7 10-11 20-11h8L65 73c-3 5-9 7-20 7z"/><path d="M45 80 89 34" stroke="#c2a16b" stroke-width="2"/><g stroke="#36516e" stroke-linecap="round" stroke-width="2.5"><path d="M38 13v5M44 9v13M50 5v21M56 9v13M62 13v5"/></g></svg></div><div class="splashTitle">V E R A</div><div class="splashSub">AI 主動式語音秘書</div><div class="spinner"></div><small>啟動中…</small></div><section id="home"><div class="overview"><span id="connectionPill" class="pill">尚未驗證</span><span class="muted">NEXUS 0.2.1</span></div><div class="hero" id="hero"><div class="orb"><img alt="VERA AI 秘書" src="data:image/webp;base64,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"></div><div class="heroLabel">AI 個人秘書</div><h1 id="status">VERA 隨時準備就緒</h1><p id="clock" class="time">00:00</p><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="callError" class="error" role="alert"></p><div class="actions primaryCall"><button id="start" class="accept">☎ 開始語音通話</button><button id="end" class="danger" disabled>結束通話</button></div><div class="actions tools"><button id="mute" class="secondary" disabled>靜音</button><button id="speaker" class="secondary" disabled>擴音</button><button id="micTest" class="secondary">麥克風測試</button><button id="previewCall" class="secondary">來電預覽</button></div><audio id="remote" autoplay playsinline></audio></div>
+<div class="card"><h2>本次討論任務</h2><input id="topic" maxlength="300" placeholder="輸入要討論的事項（選填）"><small>通話時會將主題提供給 VERA，掛斷後保留文字紀錄並自動產生 AI 摘要。請勿輸入不必要的個資。</small></div>
+<div class="card"><h2>即時對話紀錄</h2><div class="actions"><input id="typedMessage" maxlength="1500" placeholder="通話中輸入文字" disabled><button id="sendTyped" disabled>傳送</button></div><p id="usageNote" class="muted">本機統計通話時長及 API 回報 token；不代表帳單。</p><div id="transcript"><small>尚未開始通話</small></div><div class="actions"><button id="summary" class="secondary" disabled>產生 AI 摘要</button></div><div id="summaryBox" hidden><textarea id="summaryText" rows="9"></textarea><div class="actions"><button id="saveSummary">儲存摘要</button><button id="shareSummary" class="secondary">分享摘要</button><button id="summaryTask" class="secondary">轉為待辦</button><button id="suggestTasks" class="secondary">AI 擷取待辦</button><button id="rememberSummary" class="secondary">加入記憶</button><button id="organizeMemory" class="secondary">AI 整理記憶</button><button id="reviseTasks" class="secondary">AI 更新現有工作</button></div></div></div></section>
+<section id="tasks" hidden class="vera-desk">
+<div class="desk-head"><div><div class="desk-kicker">VERA / WORKSPACE</div><h1>我的工作室</h1><p id="deskDate"></p></div><button id="newTask" class="desk-add" aria-label="新增事項">＋</button></div>
+<div class="desk-hero"><div class="desk-avatar"><img id="deskPortrait" alt="VERA"></div><div><div class="desk-kicker">YOUR AI SECRETARY</div><h2>今天，想處理什麼？</h2><p>直接告訴 VERA，通話後可擷取待辦、確認並加入工作室。</p></div><button id="deskBrief" class="secondary">AI 工作彙報</button><button id="deskTalk"><span aria-hidden="true">◉</span> 與 VERA 討論工作</button></div>
+<div class="desk-stats"><div><small>待處理</small><strong id="pendingCount">0</strong></div><div><small>重要事項</small><strong id="importantCount">0</strong></div><div><small>已完成</small><strong id="doneCount">0</strong></div></div>
+<div class="desk-section-head"><h2>工作清單</h2><button id="deskNotes" class="desk-link">我的筆記 ↗</button></div>
+<div class="desk-filters" aria-label="工作篩選"><button id="filterOpen" data-filter="open" class="selected">待處理</button><button id="filterAll" data-filter="all">全部</button><button id="filterDone" data-filter="done">已完成</button></div>
+<input id="taskSearch" class="desk-search" type="search" placeholder="搜尋工作事項" aria-label="搜尋工作事項">
+<div id="taskList"></div><p class="desk-footnote">資料儲存在這部手機。新版 Android 已授權通知時可安排個別工作提醒；網頁版僅限前景。</p>
+<dialog id="taskEditor" class="desk-dialog"><form id="taskForm"><div class="desk-sheet-head"><h2 id="editorTitle">新增工作事項</h2><button type="button" id="closeEditor" class="desk-close" aria-label="關閉">×</button></div><label for="taskInput">工作事項</label><textarea id="taskInput" maxlength="500" rows="3" required placeholder="記下想完成的事…"></textarea><label for="priority">重要程度</label><select id="priority"><option value="normal">一般</option><option value="high">重要</option><option value="low">低</option></select><label for="due">提醒時間（選填）</label><input id="due" type="datetime-local"><p class="muted">新版 Android 支援背景提醒；網頁版僅限前景。</p><button id="addTask" type="submit" class="desk-save">儲存事項</button></form></dialog>
+<dialog id="noteEditor" class="desk-dialog"><div class="desk-sheet-head"><h2>私人筆記</h2><button id="closeNotes" class="desk-close" aria-label="關閉">×</button></div><textarea id="notes" rows="10" placeholder="想法、備忘、工作靈感…"></textarea><button id="saveNotes" class="desk-save">儲存筆記</button><p class="muted" id="noteStatus" role="status"></p></dialog>
+</section>
+<section id="history" hidden><div class="card"><h2>通話與摘要紀錄</h2><details><summary>主動來電紀錄</summary><div id="nativeCallLog"></div><button id="clearCallLog" class="secondary">清除來電紀錄</button></details><input id="historySearch" type="search" placeholder="搜尋主題、摘要或逐字稿"><div id="historyList"></div><button id="exportHistory" class="secondary">分享全部通話紀錄</button></div></section>
+<section id="settings" hidden><div class="card"><h2>主動聯繫排程</h2><p class="muted">每日到指定時間由 Android 發出提醒通知，點擊後進入 VERA 接聽畫面。非 SIM 電話；不會在背景自動錄音。</p><label>每日工作彙報時間<input id="dailyTime" type="time" value="09:00"></label><div class="actions"><button id="enableDaily">啟用每日提醒</button><button id="disableDaily" class="secondary">停用</button></div><div class="actions"><button id="testAlarm" class="secondary">60 秒後測試</button><button id="notificationPermission" class="secondary">通知權限</button><button id="exactPermission" class="secondary">準時提醒權限</button><button id="fullPermission" class="secondary">全螢幕權限</button></div><div class="actions"><button class="secondary" id="goCloud">開啟雲端連線中心</button></div><div class="card" style="box-shadow:none"><h2>來電規則</h2><label>聯繫頻率<select id="callInterval"><option value="0">每日一次</option><option value="6">每 6 小時（每日重新起算）</option><option value="8">每 8 小時（每日重新起算）</option><option value="-1">自訂每日多個時段</option></select></label><label>自訂時段（逗號分隔，最多八個）<input id="customTimes" placeholder="09:00, 14:00, 20:00"></label><div class="formrow"><label>允許開始<input id="callFrom" type="time" value="00:00"></label><label>允許結束<input id="callTo" type="time" value="00:00"></label></div><small>開始與結束相同表示全天。</small><label><input id="quietEnabled" type="checkbox" style="width:auto"> 啟用勿擾時段</label><div class="formrow"><label>勿擾開始<input id="quietFrom" type="time" value="22:00"></label><label>勿擾結束<input id="quietTo" type="time" value="07:00"></label></div><label><input id="retryEnabled" type="checkbox" style="width:auto"> 未接後 5 分鐘重撥一次</label><label><input id="fullEnabled" type="checkbox" style="width:auto"> 允許已設定的來電在鎖屏顯示全螢幕</label><label>鈴聲<select id="ringTone"><option value="ring">系統來電鈴聲</option><option value="soft">系統通知音</option><option value="silent">僅震動</option></select></label><p class="muted">最長響鈴 45 秒（受 Android 系統控制）；不突破靜音、勿擾或省電限制。</p><button id="saveCallRules">儲存來電規則</button></div><p id="reminderState" class="muted"></p><p id="reminderMessage" role="status"></p></div><div class="card"><h2>秘書記憶與工作風格</h2><label>我的長期記憶（本機）<textarea id="memoryText" rows="6" maxlength="4000" placeholder="輸入工作習慣、專案及希望 VERA 記住的事情"></textarea></label><label>稱呼<input id="preferredName" maxlength="40" placeholder="選填"></label><label>回覆風格<select id="assistantStyle"><option value="concise">精簡、直接</option><option value="warm">溫暖、自然</option><option value="professional">正式、專業</option></select></label><label><input id="useMemory" type="checkbox" style="width:auto"> 通話時提供上述記憶及最近三次摘要給 OpenAI</label><p class="muted">預設不傳送記憶。啟用後只在建立語音通話時提供資料；不要加入不必要的案件個資。</p><label>AI 聲音<select id="voiceChoice"><option value="">預設</option><option value="marin">Marin</option><option value="cedar">Cedar</option><option value="coral">Coral</option><option value="sage">Sage</option></select></label><label><input id="autoMemory" type="checkbox" style="width:auto"> 通話摘要完成後自動提出記憶整理建議（需確認，另計 API 用量）</label><label><input id="autoReconnect" type="checkbox" style="width:auto"> 通話斷線時在前景自動重新連線一次</label><label>語速<select id="voiceSpeed"><option value="0.9">稍慢</option><option value="1" selected>正常</option><option value="1.15">稍快</option></select></label><button id="saveMemory">儲存秘書設定</button><p id="memoryStatus" role="status"></p></div><div class="card"><h2>私人連線</h2><p id="settingsConnection" class="pill">尚未驗證</p><p class="muted">輸入你在 Render 設定的 VERA_ACCESS_TOKEN，不是 OpenAI API Key。Android APP 首次驗證成功後，會使用手機加密儲存憑證，下次自動連線。網頁版不會永久保存憑證。</p><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="VERA_ACCESS_TOKEN"><div class="actions"><button id="test">驗證連線</button><button id="forget" class="secondary">清除憑證</button></div><p id="testStatus"></p></div><div class="card"><h2>功能與診斷</h2><div class="actions"><button id="settingsMic" class="secondary">測試麥克風</button><button id="settingsPreview" class="secondary">來電介面預覽</button></div><p class="muted">版本 0.2.1 · 每日排程通知可在背景觸發</p><h2>隱私與功能狀態</h2><p>語音經 OpenAI 處理；文字紀錄與記事儲存在本機。通話限前景使用。Android 本機每日提醒可在背景送出有聲通知；點擊通知再接聽，才會啟動麥克風。Firebase 遠端推播需使用具備 Firebase 設定的 APK，並在此裝置啟用。Gmail 自動任務及雲端永久記憶尚未啟用。</p><div class="actions"><button id="backup" class="secondary">匯出本機備份</button><button id="restore" class="secondary">匯入備份</button></div><input id="restoreFile" type="file" accept="application/json" hidden><div class="card" style="box-shadow:none"><h2>通話用量管理</h2><p id="usageSettings" class="muted"></p><label>每次通話時間上限（分鐘，0 表示不限）<input id="callLimit" type="number" min="0" max="120" value="0"></label><button id="saveCallLimit" class="secondary">儲存通話上限</button><small>時間上限僅限制單次通話，不是帳單或帳戶預算上限。</small></div><p class="muted" id="versionCheck"></p><button id="checkUpdate" class="secondary">檢查 APK 更新</button><button id="clear" class="danger">清除本機全部紀錄</button></div></section>
+<section id="cloud" hidden>
+<div class="card cloud-banner"><p class="cloud-kicker">VERA NEXUS</p><h1>雲端連線中心</h1><p class="muted">確認裝置連線、安排雲端來電，並查看手機回執。</p><div class="actions"><button type="button" id="cloudRefresh" class="secondary">重新整理</button><button type="button" id="cloudDownload" class="secondary" disabled>下載新版 APK</button></div><p id="cloudApkInfo" class="muted"></p></div>
+<div class="card"><h2>連線與權限</h2><dl class="cloud-grid">
+<div><dt>Firebase</dt><dd id="cloudFirebase">尚未確認</dd></div><div><dt>Render 後端</dt><dd id="cloudRender">尚未確認</dd></div>
+<div><dt>裝置註冊</dt><dd id="cloudDevice">尚未確認</dd></div><div><dt>FCM 發送憑證</dt><dd id="cloudCredentials">尚未確認</dd></div>
+<div><dt>通知</dt><dd id="cloudNotifications">尚未確認</dd></div><div><dt>鎖屏來電</dt><dd id="cloudFullscreen">尚未確認</dd></div>
+<div><dt>本機 APK</dt><dd id="cloudApkVersion">尚未確認</dd></div><div><dt>排程儲存</dt><dd id="cloudStorage">尚未確認</dd></div></dl>
+<div class="actions"><button type="button" id="cloudEnable" disabled>註冊此裝置</button><button type="button" id="cloudTest" class="secondary" disabled>測試雲端來電</button><button type="button" id="cloudAllow" class="secondary">通知權限</button><button type="button" id="cloudLockscreen" class="secondary">鎖屏來電設定</button><button type="button" id="cloudDisable" class="secondary" disabled>停用遠端推播</button></div><p id="cloudNotice" role="status"></p></div>
+<div class="card"><h2>安排雲端來電</h2><form id="cloudForm"><label>來電日期與時間 <input type="datetime-local" id="cloudDue" required></label><label>聯繫目的 <input type="text" id="cloudPurpose" maxlength="240" placeholder="例如：討論明天的工作順序" required></label><label>連結私人工作室待辦（選填） <select id="cloudTask"><option value="">不連結工作</option></select></label><label><input id="cloudRetry" type="checkbox" style="width:auto"> 未接時五分鐘後重撥一次</label><p class="muted">聯繫目的只在接聽並驗證身分後取得。請勿輸入案件個資。</p><button type="submit" id="cloudSchedule" disabled>安排來電</button></form></div>
+<div class="card"><h2>遠端推播紀錄</h2><div id="cloudEvents" aria-live="polite">尚無遠端紀錄。</div></div>
+<div class="card"><h2>手機主動來電紀錄</h2><div id="cloudLocalCalls">尚無手機紀錄。</div></div>
+</section>
+</main><div id="incoming" hidden role="dialog" aria-modal="true" aria-labelledby="incomingTitle"><div class="incomingInner"><div class="incomingLogo">VERA</div><small>AI 私人秘書</small><div class="incomingPortrait"></div><div class="pill" id="incomingLabel">來電預覽</div><h1 id="incomingTitle">VERA 來電</h1><p id="incomingTopic"></p><p id="incomingPriority"></p><div class="incomingActions"><div><button id="decline" class="danger" aria-label="拒絕">☎</button><span>拒絕</span></div><div><button id="accept" class="accept" aria-label="接聽">☎</button><span>接聽</span></div></div><small>本機提醒 / 來電預覽 · 非 SIM 電話</small></div></div><nav class="nav"><button data-page="home" class="sel">通話</button><button data-page="tasks">工作室</button><button data-page="history">紀錄</button><button data-page="cloud">雲端</button><button data-page="settings">設定</button></nav>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), text=(id,t)=>$(id).textContent=t;
+let pc=null,dc=null,stream=null,epoch=0,started=0,timer=null,rows=[],rowMap=new Map(),sessionId=null,busy=false,muted=false;
+const secretaryMode=document.body.classList.contains('secretary');
+function read(key,otherwise){
+ try{
+  const privateValue=secretaryMode&&window.VeraAndroid?.openPrivateData
+   ?localStorage.getItem('vera.private.'+key):null;
+  const raw=privateValue?window.VeraAndroid.openPrivateData(key,privateValue):localStorage.getItem('vera.'+key);
+  return JSON.parse(raw)??otherwise;
+ }catch{return otherwise}
+}
+function write(key,value,quiet=false){
+ try{
+  const raw=JSON.stringify(value);
+  if(secretaryMode&&window.VeraAndroid?.sealPrivateData){
+   const protectedValue=window.VeraAndroid.sealPrivateData(key,raw);
+   if(!protectedValue)throw Error('Keystore');
+   localStorage.setItem('vera.private.'+key,protectedValue);
+  }else localStorage.setItem('vera.'+key,raw);
+  return true;
+ }catch{if(!quiet)alert('本機儲存失敗，請檢查可用空間及備份。');return false}
+}
+let histories=read('history',[]),tasks=read('tasks',[]);let taskFilter='open', incomingTask=null, summaryBusy=false, sessionTopic='',sessionSource='manual'; tasks=tasks.map(t=>({...t,id:t.id||crypto.randomUUID(),priority:t.priority||'normal',due:t.due||'',notified:!!t.notified}));
+function page(p){if(p==='settings'&&window.veraRefreshReminder)window.veraRefreshReminder();for(const id of ['home','tasks','history','cloud','settings'])$(id).hidden=id!==p;document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('sel',b.dataset.page===p);if(secretaryMode){if(b.dataset.page===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});if(p==='cloud')window.veraRefreshCloud?.();if(p==='history')renderHistory();if(p==='tasks')renderTasks();window.veraPageChanged?.(p)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function token(){return $('token').value.trim()}
+async function api(path,body){if(!token()){page('settings');throw Error('請先輸入 VERA 連線憑證')}const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token()},body:JSON.stringify(body),cache:'no-store'});let j;try{j=await response.json()}catch{throw Error('伺服器回應異常：'+response.status)}if(!response.ok){const e=Error(j.error||('HTTP '+response.status));e.status=response.status;throw e;}return j}
+function entry(role,value,id,delta=false){if(!value)return;let e=id&&rowMap.get(id);if(!e){e={role,text:''};rows.push(e);if(id)rowMap.set(id,e)}e.text=delta?e.text+value:value;renderTranscript()}
+function renderTranscript(){const box=$('transcript');box.replaceChildren();for(const r of rows){const d=document.createElement('div');d.className='entry';const b=document.createElement('b');b.textContent=r.role;d.append(b,document.createTextNode(r.text));box.append(d)}box.scrollTop=box.scrollHeight;$('summary').disabled=!rows.length||busy}
+function send(obj){if(dc&&dc.readyState==='open')dc.send(JSON.stringify(obj))}
+function event(e){let x;try{x=JSON.parse(e.data)}catch{return}const id=x.item_id||x.response_id;
+ if(x.type==='conversation.item.input_audio_transcription.completed'){entry('你',x.transcript,id)}
+ else if(secretaryMode&&x.type==='conversation.item.input_audio_transcription.delta'){entry('你',x.delta,id,true)}
+ else if(x.type==='response.output_audio_transcript.delta'||x.type==='response.audio_transcript.delta'){entry('VERA',x.delta,id,true)}
+ else if(x.type==='response.output_audio_transcript.done'||x.type==='response.audio_transcript.done'){entry('VERA',x.transcript,id)}
+ else if(x.type==='error'){text('callError',x.error?.message||'語音服務發生錯誤')}
+ else if(x.type==='input_audio_buffer.speech_started'){text('status','VERA 正在聆聽')}
+ else if(x.type==='response.created'){text('status','VERA 正在回覆')}
+ else if(x.type==='response.done'){const u=x.response?.usage;if(u)recordUsage(u,x.response?.id);text('status','通話中')}
+ if(secretaryMode&&activeCall&&id){
+  if(x.type==='input_audio_buffer.speech_started')pendingTranscripts.add(id);
+  if(x.type==='conversation.item.input_audio_transcription.completed')pendingTranscripts.delete(id);
+  if(x.type==='conversation.item.input_audio_transcription.failed'){
+   pendingTranscripts.delete(id);activeCall.transcript_partial=true;
+  }
+ }
+}
+function controls(on){window.VeraAndroid?.setInCall?.(on);$('speaker').disabled=!on;$('sendTyped').disabled=true;$('typedMessage').disabled=true;$('previewCall').disabled=on;$('topic').disabled=on;$('micTest').disabled=on;$('start').disabled=on;$('end').disabled=!on;$('mute').disabled=!on;$('summary').disabled=on||!rows.length;$('hero').classList.toggle('active',on)}
+let activeCall=null, waitingForMic=null, disconnectedTimer=null;
+const pendingTranscripts=new Set();
+function secretarySnapshot(message,partial=false){
+ if(!activeCall)return null;
+ return {...activeCall,topic:sessionTopic,rows:rows.map(row=>({...row})),end_reason:message,
+         transcript_partial:partial||activeCall.transcript_partial||pendingTranscripts.size>0};
+}
+function stop(message='通話已結束',preserve=false){
+ const completed=secretaryMode&&!preserve?secretarySnapshot(message,message!=='通話已結束'):null;
+ stopMeter();
+ if(started){const u=read('usage',{seconds:0,input:0,output:0});u.seconds+=(Date.now()-started)/1000;write('usage',u);started=0;showUsage();}
+ window.VeraAndroid?.setSpeaker?.(false);$('speaker').textContent='擴音';
+ epoch++;stream?.getTracks().forEach(t=>t.stop());stream=null;
+ if(dc){dc.onclose=null;dc.close()}dc=null;
+ if(pc){pc.onconnectionstatechange=null;pc.close()}pc=null;
+ $('remote').srcObject=null;clearInterval(timer);timer=null;clearTimeout(disconnectedTimer);disconnectedTimer=null;
+ busy=false;muted=false;$('mute').textContent='靜音';controls(false);text('status',message);
+ if(sessionId&&rows.length)storeHistory('');
+ activeCall=null;pendingTranscripts.clear();sessionId=null;waitingForMic=null;
+ if(completed)window.veraQueueFinished?.(completed);
+}
+function storeHistory(summary){if(!rows.length&&!summary)return;const id=sessionId||lastId||Date.now().toString();lastId=id;const old=histories.find(x=>x.id===id);const r={id,at:new Date(Number(id)).toLocaleString('zh-TW'),topic:sessionTopic,source:sessionSource,rows:rows.map(x=>({...x})),summary:summary||old?.summary||'',call_id:activeCall?.id||old?.call_id};histories=[r,...histories.filter(x=>x.id!==id)].slice(0,50);write('history',histories)}
+let lastId=null;
+function micError(e){
+ const n=e?.name||'',m=e?.message||'';
+ if(n==='NotAllowedError'||n==='SecurityError')return '麥克風權限未允許。請到 Android 設定 → 應用程式 → VERA Nexus → 權限，允許麥克風，並確認系統麥克風開關已開啟。';
+ if(n==='NotReadableError'||n==='AbortError'||/audio source|audio device/i.test(m))return '手機無法啟動麥克風。請先結束 ChatGPT 語音、電話、錄音或其他通話，關閉藍牙耳機再試；若仍失敗，重啟 VERA 或用 Chrome 測試。';
+ if(n==='NotFoundError')return '未偵測到可用麥克風，請檢查裝置或耳機。';
+ return '麥克風啟動失敗：'+(m||n||'未知錯誤');
+}
+function checkMicPermission(){
+ if(window.VeraAndroid?.hasMicPermission && !window.VeraAndroid.hasMicPermission()){
+   window.VeraAndroid.askMicPermission();
+   text('callError','請允許麥克風權限後，再按一次開始通話或測試。');return false;
+ }return true;
+}
+window.veraPermissionChanged=ok=>text('callError',ok?'麥克風權限已允許，請再按一次開始通話。':'請在手機設定允許 VERA 使用麥克風。');
+async function captureMic(){
+ if(!navigator.mediaDevices?.getUserMedia)throw Error('裝置不支援安全的麥克風存取');
+ return navigator.mediaDevices.getUserMedia({audio:true,video:false});
+}
+let testingMic=false;
+$('micTest').onclick=async()=>{
+ if(busy||testingMic||!checkMicPermission())return;
+ testingMic=true;$('micTest').disabled=true;$('start').disabled=true;text('callError','測試麥克風中（不會呼叫 OpenAI）…');
+ let probe;try{probe=await captureMic();const track=probe.getAudioTracks()[0];if(!track||track.readyState!=='live')throw Error('沒有可用的音訊來源');text('callError','麥克風已成功啟動，可以開始語音通話。');}
+ catch(e){text('callError',micError(e));}
+ finally{probe?.getTracks().forEach(t=>t.stop());testingMic=false;$('micTest').disabled=false;$('start').disabled=false;}
+};
+let reconnectUsed=false;
+let reconnecting=null;
+function lostConnection(){
+ const topic=sessionTopic,source=sessionSource;
+ const retry=!!started&&!!read('assistantProfile',{}).autoReconnect&&!reconnectUsed&&!document.hidden;
+ const suspended=retry&&secretaryMode?secretarySnapshot('連線已中斷',true):null;
+ stop('連線已中斷',!!suspended);
+ if(!retry)return;
+ reconnectUsed=true;reconnecting=suspended;
+ const marker=epoch;
+ text('status','連線中斷，3 秒後重連一次');
+ setTimeout(()=>{
+  if(epoch!==marker||busy||document.hidden||!token()){
+   if(suspended&&reconnecting===suspended){reconnecting=null;window.veraQueueFinished?.(suspended)}
+   return;
+  }
+  reconnecting=null;$('topic').value=topic;start(true,source,suspended||{});
+ },3000);
+}
+async function start(retrying=false,source="manual",details={}){
+ if(retrying!==true){
+  reconnectUsed=false;
+  if(reconnecting){window.veraQueueFinished?.(reconnecting);reconnecting=null}
+ }
+ if(busy||testingMic||verifying||summaryBusy)return;
+ if(!token()){page('settings');return}
+ if(!navigator.mediaDevices||!window.RTCPeerConnection){text('callError','此裝置不支援安全的 WebRTC 語音連線。');return}
+ if(secretaryMode&&window.VeraAndroid?.hasMicPermission&&!window.VeraAndroid.hasMicPermission()){
+  waitingForMic={retrying,source,details,expires:Date.now()+45000};
+  window.VeraAndroid.askMicPermission();text('callError','請允許麥克風後繼續通話。');return;
+ }
+ if(!secretaryMode&&!checkMicPermission())return;
+ const my=++epoch;busy=true;
+ sessionId=details.history_id||String(Date.now());lastId=sessionId;
+ sessionTopic=$('topic').value;sessionSource=source;rows=details.rows||[];rowMap=new Map();pendingTranscripts.clear();
+ if(secretaryMode)activeCall={id:details.id||crypto.randomUUID(),history_id:sessionId,
+  device_id:details.device_id||'',event_id:details.event_id||'',work_context:details.work_context||'',
+  transcript_partial:!!details.transcript_partial,source};
+ $('summaryBox').hidden=true;renderTranscript();controls(true);text('clock','00:00');text('callError','');text('status','連線中…');
+ let phase='mic';try{const s=await captureMic();if(epoch!==my){s.getTracks().forEach(t=>t.stop());return}stream=s;startMeter(s);phase='webrtc';text('status','麥克風已啟動，正在連接 AI…');
+ const p=new RTCPeerConnection();pc=p;p.ontrack=e=>{$('remote').srcObject=e.streams[0]||new MediaStream([e.track]);$('remote').play().catch(()=>{})};s.getTracks().forEach(t=>p.addTrack(t,s));
+ dc=p.createDataChannel('oai-events');dc.onmessage=event;dc.onopen=()=>{
+  if(epoch!==my)return;
+  text('status','通話中');$('sendTyped').disabled=false;$('typedMessage').disabled=false;started=Date.now();
+  timer=setInterval(()=>{
+   const sec=Math.floor((Date.now()-started)/1000);
+   text('clock',String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'));
+   if(secretaryMode&&sec%4===0)window.veraCheckpoint?.(secretarySnapshot('通話中斷',true));
+   const limit=Number(read('callLimit',secretaryMode?20:0));
+   if(limit>0&&sec>=limit*60){
+    stop('已達設定的通話時間上限');if(!secretaryMode&&rows.length)$('summary').click();
+   }
+  },1000);
+  if(secretaryMode&&retrying&&rows.length){
+   const previous=rows.slice(-12).map(row=>row.role+'：'+row.text).join('\n').slice(-4000);
+   send({type:'conversation.item.create',item:{type:'message',role:'user',
+      content:[{type:'input_text',text:'剛剛同一通電話因網路中斷，以下是先前對話資料。請簡短接續。\n'+previous}]}});
+  }
+  send({type:'response.create'});
+ };dc.onclose=()=>{if(epoch===my)lostConnection()};
+ p.onconnectionstatechange=()=>{
+  if(epoch!==my)return;
+  clearTimeout(disconnectedTimer);
+  if(['failed','closed'].includes(p.connectionState)){text('callError','語音連線中斷');lostConnection()}
+  else if(secretaryMode&&p.connectionState==='disconnected'){
+   disconnectedTimer=setTimeout(()=>{if(epoch===my&&p.connectionState==='disconnected')lostConnection()},4000);
+  }
+ };
+ const offer=await p.createOffer();await p.setLocalDescription(offer);
+ phase='api';const j=await api(secretaryMode?'/api/v1/secretary/realtime':'/api/realtime/call',
+  {sdp:offer.sdp,topic:sessionTopic,source:sessionSource,profile:profileContext(),work_context:activeCall?.work_context||''});
+ if(epoch!==my)return;activeModel=j.model||'';await p.setRemoteDescription({type:'answer',sdp:j.sdp});
+ setTimeout(()=>{if(epoch===my&&dc?.readyState!=='open'){text('callError','連線逾時，請檢查網路後再試。');stop('連線失敗')}},30000);
+ }catch(e){if(epoch===my){text('callError',phase==='mic'?micError(e):(phase==='api'?'語音 API 連線：':'WebRTC 連線：')+(e.message||String(e)));stop('連線失敗')}}
+}
+$('start').onclick=()=>start();
+$('end').onclick=()=>{
+ if(!secretaryMode){stop();if(rows.length)$('summary').click();return}
+ const marker=epoch;
+ stream?.getAudioTracks().forEach(track=>track.stop());
+ $('remote').pause();$('end').disabled=true;
+ text('status','正在保存通話');
+ setTimeout(()=>{if(epoch===marker&&busy)stop()},1100);
+};
+$('mute').onclick=()=>{muted=!muted;stream?.getAudioTracks().forEach(t=>t.enabled=!muted);$('mute').textContent=muted?'解除靜音':'靜音'};
+window.veraBackground=()=>{
+ if(busy)stop('已離開通話畫面');
+ else {epoch++;if(reconnecting){window.veraQueueFinished?.(reconnecting);reconnecting=null}}
+};
+window.addEventListener('pagehide',()=>window.veraBackground());
+if(secretaryMode){
+ window.veraPermissionChanged=allowed=>{
+  const waiting=waitingForMic;waitingForMic=null;
+  if(allowed&&waiting&&Date.now()<waiting.expires&&!document.hidden){
+   start(waiting.retrying,waiting.source,waiting.details);
+  }else text('callError',allowed?'麥克風已允許':'請在手機設定允許 VERA 使用麥克風。');
+ };
+}
+$('summary').onclick=async()=>{if(!rows.length||summaryBusy||busy)return;summaryBusy=true;$('start').disabled=true;$('summary').disabled=true;$('summaryBox').hidden=false;$('summaryText').value='正在整理…';try{const j=await api('/api/summary',{transcript:rows.map(x=>x.role+'：'+x.text).join('\n'),topic:sessionTopic});$('summaryText').value=j.summary;storeHistory(j.summary);if(read('assistantProfile',{}).autoMemory){setTimeout(()=>{if(!busy&&!summaryBusy)proposeMemory(j.summary,false)},100)}}catch(e){$('summaryText').value='摘要產生失敗：'+e.message+'\n\n原始紀錄：\n'+rows.map(x=>x.role+'：'+x.text).join('\n')}finally{summaryBusy=false;$('start').disabled=false;$('summary').disabled=false}};
+$('saveSummary').onclick=()=>{storeHistory($('summaryText').value);alert('已儲存至本機紀錄')};
+function share(t){if(window.VeraAndroid)window.VeraAndroid.share(t);else if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('已複製')).catch(()=>alert('請手動複製'))}
+$('shareSummary').onclick=()=>share($('summaryText').value);
+function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('已複製')).catch(()=>share(t))}else share(t)}
+function formatHistory(h){return h.at+' · '+(h.source==='cloud'?'雲端主動來電':h.source==='local'?'本機主動來電':'手動通話')+' · '+(h.topic||'語音通話')+'\n'+(h.summary||'尚無 AI 摘要')+'\n\n逐字稿：\n'+(h.rows||[]).map(x=>x.role+'：'+x.text).join('\n')}
+function renderHistory(){renderNativeLog();const box=$('historyList');box.replaceChildren();const q=$('historySearch').value.toLowerCase().trim();const list=histories.filter(h=>formatHistory(h).toLowerCase().includes(q));if(!list.length)box.textContent='尚無符合的紀錄';for(const h of list){const d=document.createElement('div');d.className='entry';const b=document.createElement('b');b.textContent=h.at+' · '+(h.source==='cloud'?'雲端主動來電':h.source==='local'?'本機主動來電':'手動通話')+' · '+(h.topic||'語音通話');const p=document.createElement('p');p.textContent=h.summary||'尚無 AI 摘要';const details=document.createElement('details'),label=document.createElement('summary'),raw=document.createElement('p');label.textContent='展開逐字稿';raw.textContent=(h.rows||[]).map(x=>x.role+'：'+x.text).join('\n');details.append(label,raw);const actions=document.createElement('div');actions.className='actions';for(const [title,fn] of [['分享',()=>share(formatHistory(h))],['複製',()=>copyText(formatHistory(h))],['刪除',()=>{if(confirm('刪除此筆紀錄？')){histories=histories.filter(x=>x.id!==h.id);write('history',histories);renderHistory()}}]]){const btn=document.createElement('button');btn.className='secondary';btn.textContent=title;btn.onclick=fn;actions.append(btn)}d.append(b,p,details,actions);box.append(d)}}
+$('historySearch').oninput=renderHistory;$('exportHistory').onclick=()=>{if(histories.length)share(histories.map(formatHistory).join('\n\n────────\n\n'))};
+const priorityLabel={high:'重要',normal:'一般',low:'低'};
+let editingTaskId=null;
+function saveTasks(){const ok=write('tasks',tasks);if(ok)syncNativeTasks();return ok}
+function openTaskEditor(t=null){editingTaskId=t?t.id:null;text('editorTitle',t?'編輯工作事項':'新增工作事項');$('taskInput').value=t?.title||'';$('priority').value=t?.priority||'normal';$('due').value=t?.due||'';$('taskEditor').showModal();$('taskInput').focus()}
+function deskCall(topic){if(busy||summaryBusy||verifying){alert('請先完成目前的通話或連線。');return;}$('topic').value=topic.slice(0,300);page('home');start()}
+function renderTasks(){
+ const box=$('taskList');box.replaceChildren();
+ const portrait=document.querySelector('.orb img');if(portrait)$('deskPortrait').src=portrait.src;
+ text('deskDate',new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'}));
+ text('pendingCount',tasks.filter(t=>!t.done).length);text('importantCount',tasks.filter(t=>!t.done&&t.priority==='high').length);text('doneCount',tasks.filter(t=>t.done).length);
+ document.querySelectorAll('.desk-filters button').forEach(b=>{const on=b.dataset.filter===taskFilter;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
+ const q=$('taskSearch').value.trim().toLowerCase();const rank={high:0,normal:1,low:2};
+ const list=tasks.filter(t=>(taskFilter==='all'||(taskFilter==='done'?t.done:!t.done))&&String(t.title||'').toLowerCase().includes(q)).sort((a,b)=>Number(a.done)-Number(b.done)||(rank[a.priority]??1)-(rank[b.priority]??1)||(Date.parse(a.due)||Infinity)-(Date.parse(b.due)||Infinity));
+ if(!list.length){const e=document.createElement('div');e.className='desk-empty';const h=document.createElement('strong');h.textContent=q?'沒有符合的事項':taskFilter==='done'?'尚無完成紀錄':'目前沒有待辦事項';const p=document.createElement('p');p.textContent=q?'試試其他關鍵字。':'可直接與 VERA 語音討論，或按右上角新增工作。';e.append(h,p);box.append(e);return}
+ for(const t of list){const d=document.createElement('article');d.className='desk-item'+(t.done?' closed':'')+(!t.done&&t.priority==='high'?' urgent':'');
+ const c=document.createElement('button');c.className='desk-check';c.type='button';c.textContent=t.done?'✓':'○';c.setAttribute('aria-pressed',String(t.done));c.setAttribute('aria-label',t.done?'標記未完成':'標記完成');c.onclick=()=>{t.done=!t.done;if(!t.done)t.notified=false;saveTasks();renderTasks()};
+ const body=document.createElement('div');const title=document.createElement('div');title.className='desk-item-title';title.textContent=t.title;const meta=document.createElement('div');meta.className='desk-item-meta';const pr=document.createElement('span');pr.textContent=t.done?'已完成':priorityLabel[t.priority]||'一般';meta.append(pr);
+ if(t.due&&Number.isFinite(Date.parse(t.due))){const due=document.createElement('span');due.textContent=(!t.done&&Date.parse(t.due)<Date.now()?'已到提醒時間 · ':'提醒 · ')+new Date(t.due).toLocaleString('zh-TW');meta.append(due)}
+ const buttons=document.createElement('div');buttons.className='desk-item-actions';
+ for(const [label,fn] of [['語音討論',()=>deskCall(t.title)],['編輯',()=>openTaskEditor(t)],['刪除',()=>{if(confirm('刪除這項工作？')){tasks=tasks.filter(x=>x.id!==t.id);saveTasks();renderTasks()}}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b)}body.append(title,meta,buttons);d.append(c,body);box.append(d)}
+}
+function addTask(title,priority='normal',due=''){if(!title.trim())return;tasks.unshift({id:crypto.randomUUID(),title:title.trim().slice(0,500),priority,due,done:false,notified:false});saveTasks();renderTasks()}
+$('newTask').onclick=()=>openTaskEditor();$('closeEditor').onclick=()=>$('taskEditor').close();
+$('taskForm').onsubmit=e=>{e.preventDefault();const v=$('taskInput').value.trim();if(!v)return;const priority=$('priority').value,due=$('due').value;
+ if(editingTaskId){const t=tasks.find(x=>x.id===editingTaskId);if(t){if(t.due!==due)t.notified=false;t.title=v;t.priority=priority;t.due=due;saveTasks()}}else addTask(v,priority,due);
+ editingTaskId=null;taskFilter='open';$('taskSearch').value='';$('taskEditor').close();renderTasks()};
+for(const [id,filter] of [['filterAll','all'],['filterOpen','open'],['filterDone','done']])$(id).onclick=()=>{taskFilter=filter;renderTasks()};
+$('taskSearch').oninput=renderTasks;
+$('deskTalk').onclick=()=>deskCall('整理我的工作安排，確認重要事項及需要新增的待辦');
+$('summaryTask').onclick=()=>{page('tasks');openTaskEditor();$('taskInput').value=(sessionTopic||'追蹤本次通話摘要').slice(0,500)};
+$('notes').value=read('notes','');$('deskNotes').onclick=()=>$('noteEditor').showModal();$('closeNotes').onclick=()=>$('noteEditor').close();$('saveNotes').onclick=()=>{if(write('notes',$('notes').value))text('noteStatus','已儲存至本機')};
+function preview(t=null){if(busy||summaryBusy||!$('incoming').hidden)return;incomingTask=t;const p=document.querySelector('.orb img');if(p)document.querySelector('.incomingPortrait').style.backgroundImage='url("'+p.src+'")';text('incomingLabel',t?'本機任務提醒':'來電預覽 · 非背景來電');text('incomingTopic',t?t.title:($('topic').value||'你有一項需要確認的事項'));text('incomingPriority',t?'重要程度：'+(priorityLabel[t.priority]||'一般'):'可接聽進入語音通話');$('incoming').hidden=false}
+$('previewCall').onclick=()=>preview();$('settingsPreview').onclick=()=>preview();$('settingsMic').onclick=()=>{page('home');$('micTest').click()};
+$('decline').onclick=()=>{$('incoming').hidden=true;incomingTask=null};
+$('accept').onclick=()=>{const t=incomingTask;if(verifying){text('incomingPriority','正在驗證連線，請稍後再接聽');return;}if(!token()){text('incomingPriority','請先登入，再從通話頁開始');$('incoming').hidden=true;incomingTask=null;page('settings');return;}$('incoming').hidden=true;incomingTask=null;if(t)$('topic').value=t.title.slice(0,300);page('home');start()};
+function dueCheck(){if(!token())return;if(window.VeraAndroid?.syncTaskReminders&&token()&&reminderState().notifications){syncNativeTasks();return;}if(document.hidden||busy||summaryBusy||!$('incoming').hidden||$('taskEditor').open||$('noteEditor').open)return;const t=tasks.find(x=>!x.done&&!x.notified&&x.due&&Number.isFinite(Date.parse(x.due))&&Date.parse(x.due)<=Date.now());if(t){t.notified=true;write('tasks',tasks);preview(t)}}
+setInterval(dueCheck,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dueCheck()});
+function connectionState(label,ok=false){for(const id of ['connectionPill','settingsConnection']){text(id,label);$(id).classList.toggle('ok',ok)}}
+setTimeout(()=>{$('splash').hidden=true;dueCheck()},850);
+let verifying=false, loginEpoch=0;
+function profileContext(){
+ const m=read('assistantProfile',{});const obj={voice:m.voice||'',speed:Number(m.speed)||1,style:['concise','warm','professional'].includes(m.style)?m.style:'concise',name:String(m.name||'').slice(0,40)};
+ if(m.useMemory){obj.memory=String(m.memory||'').slice(0,4000);obj.recent=histories.filter(h=>h.summary).slice(0,3).map(h=>({topic:String(h.topic||'').slice(0,300),summary:String(h.summary).slice(0,1200)}));}return obj;
+}
+function loadProfile(){const m=read('assistantProfile',{});$('memoryText').value=m.memory||'';$('preferredName').value=m.name||'';$('assistantStyle').value=m.style||'concise';$('useMemory').checked=!!m.useMemory;$('autoMemory').checked=!!m.autoMemory;$('autoReconnect').checked=!!m.autoReconnect;$('voiceChoice').value=m.voice||'';$('voiceSpeed').value=String(m.speed||1);}
+$('saveMemory').onclick=()=>{if(write('assistantProfile',{memory:$('memoryText').value.trim(),name:$('preferredName').value.trim(),style:$('assistantStyle').value,autoMemory:$('autoMemory').checked,autoReconnect:$('autoReconnect').checked,voice:$('voiceChoice').value,speed:Number($('voiceSpeed').value),useMemory:$('useMemory').checked}))text('memoryStatus','已儲存在這部手機')};
+$('rememberSummary').onclick=()=>{const v=$('summaryText').value.trim();if(!v||summaryBusy)return;if(!confirm('將此摘要加入本機長期記憶？'))return;const m=read('assistantProfile',{});const merged=[m.memory||'',v].filter(Boolean).join('\n\n');if(merged.length>4000){alert('記憶已達 4000 字，請先整理內容。');return;}m.memory=merged;write('assistantProfile',m);loadProfile();alert('已加入本機記憶；是否提供給 AI 可在設定調整。')};
+$('suggestTasks').onclick=async()=>{if(summaryBusy||!rows.length)return;const b=$('suggestTasks');b.disabled=true;try{const j=await api('/api/tasks/suggest',{transcript:rows.map(x=>x.role+'：'+x.text).join('\n'),topic:sessionTopic});let count=0;for(const t of (j.tasks||[]).slice(0,8)){if(t.title&&confirm('新增待辦？\n'+t.title+(t.deadline?'\n對話提及期限：'+t.deadline:''))){addTask(t.title,['high','normal','low'].includes(t.priority)?t.priority:'normal');count++}}alert('已新增 '+count+' 項待辦；提醒時間請依需要手動設定。');if(count)page('tasks')}catch(e){alert('待辦擷取失敗：'+e.message)}finally{b.disabled=false}};
+function reminderState(){try{return JSON.parse(window.VeraAndroid?.reminderStatus?.()||'{}')}catch{return {}}}
+window.veraRefreshReminder=()=>{const r=reminderState();const native=!!window.VeraAndroid?.scheduleDaily;for(const id of ['enableDaily','disableDaily','testAlarm','notificationPermission','exactPermission'])$(id).disabled=!native; if(!native){text('reminderState','此功能需要安裝新版 Android APK；網頁版不支援背景排程。');return;}text('reminderState',(r.enabled?'每日提醒已啟用'+(r.next?'，下次：'+new Date(r.next).toLocaleString('zh-TW'):''):'每日提醒尚未啟用')+' · 通知：'+(r.notifications?'已允許':'未允許')+' · '+(r.exact?'準時提醒已允許':'可能延遲，受 Android 省電限制'));};
+$('enableDaily').onclick=()=>{const [h,m]=$('dailyTime').value.split(':').map(Number);if(!Number.isInteger(h)||!Number.isInteger(m)){text('reminderMessage','請選擇時間');return;}const r=reminderState();if(!r.notifications){text('reminderMessage','請先開啟通知權限，再啟用排程。');return;}text('reminderMessage',window.VeraAndroid.scheduleDaily(h,m)?'每日提醒已排程':'排程失敗');window.veraRefreshReminder()};
+$('disableDaily').onclick=()=>{window.VeraAndroid.cancelDailyReminder();text('reminderMessage','已停用每日提醒');window.veraRefreshReminder()};
+$('notificationPermission').onclick=()=>window.VeraAndroid.requestNotifications();
+$('exactPermission').onclick=()=>window.VeraAndroid.requestExactAlarm();
+$('testAlarm').onclick=()=>{if(!reminderState().notifications){text('reminderMessage','請先允許通知');return;}text('reminderMessage',window.VeraAndroid.scheduleTest()?'已安排 60 秒後測試，可切到背景或鎖屏等待；實際時間依 Android 設定。':'測試排程失敗')};
+$('goCloud').onclick=()=>page('cloud');
+
+
+
+let deferredReminder='';
+window.veraReadReminder=()=>{let k=window.VeraAndroid?.takeReminder?.()||deferredReminder;if(!k)return;if(busy||summaryBusy||verifying||document.hidden||!$('incoming').hidden||$('taskEditor').open||$('noteEditor').open){deferredReminder=k;return;}deferredReminder='';if(k.startsWith('accepted:cloud:')){const [, ,event,kind]=k.split(':');window.veraOpenCloudCall?.(event,kind);return;}const accepted=k.startsWith('accepted:');if(accepted)k=k.slice(9);const remoteTest=k==='remote-test';if(accepted&&remoteTest){page('settings');text('reminderMessage','已接聽 Firebase 測試來電，未啟用麥克風。');return;}const isTest=k==='test'||remoteTest;const pending=tasks.filter(t=>!t.done).slice(0,5).map(t=>t.title).join('；');const task=k.startsWith('task:')?tasks.find(t=>t.id===k.slice(5)):null;const t=task||{title:isTest?'測試主動聯繫':k==='remote'?'VERA 遠端主動聯繫':'每日工作彙報'+(pending?'：'+pending:''),priority:'normal'};if(accepted&&token()&&window.VeraAndroid?.hasMicPermission?.()){ $('topic').value=t.title.slice(0,300);page('home');start(false,'local');return;}preview(t);text('incomingLabel',remoteTest?'Firebase 測試提醒':isTest?'Android 本機測試提醒':k==='remote'?'Firebase 遠端提醒':k.startsWith('task:')?'Android 工作提醒':'Android 定時主動提醒')};
+setInterval(()=>window.veraReadReminder(),2000);loadProfile();const reminder=reminderState();if(reminder.enabled)$('dailyTime').value=String(reminder.hour).padStart(2,'0')+':'+String(reminder.minute).padStart(2,'0');window.veraRefreshReminder();
+
+
+const nativeCalls=()=>!!window.VeraAndroid?.configureCalls;
+function mins(v){const [h,m]=v.split(':').map(Number);return h*60+m}
+function hm(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function loadCallRules(){const r=reminderState();$('callInterval').value=String(r.interval||0);$('customTimes').value=(r.customTimes||[]).map(hm).join(', ');$('callFrom').value=hm(r.from||0);$('callTo').value=hm(r.to||0);$('quietEnabled').checked=!!r.quiet;$('quietFrom').value=hm(r.quietFrom??1320);$('quietTo').value=hm(r.quietTo??420);$('retryEnabled').checked=!!r.retry;$('fullEnabled').checked=!!r.fullscreen;$('ringTone').value=r.tone||'ring';for(const id of ['saveCallRules','fullPermission'])$(id).disabled=!nativeCalls()}
+$('saveCallRules').onclick=()=>{const custom=$('customTimes').value.trim().split(/[,，、]/).map(x=>x.trim()).filter(Boolean);if($('callInterval').value==='-1'&&(!custom.length||custom.length>8||custom.some(x=>!/^([01]?\d|2[0-3]):[0-5]\d$/.test(x)))){text('reminderMessage','請輸入 1 至 8 個有效時段，例如 09:00, 14:00');return;}const o={customTimes:custom.filter(x=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(x)).map(mins),interval:Number($('callInterval').value),from:mins($('callFrom').value),to:mins($('callTo').value),quiet:$('quietEnabled').checked,quietFrom:mins($('quietFrom').value),quietTo:mins($('quietTo').value),retry:$('retryEnabled').checked,fullscreen:$('fullEnabled').checked,tone:$('ringTone').value};if(!nativeCalls())return;text('reminderMessage',window.VeraAndroid.configureCalls(JSON.stringify(o))?'來電規則已儲存':'規則無法排程，請檢查時間區間');window.veraRefreshReminder();syncNativeTasks()};
+$('fullPermission').onclick=()=>window.VeraAndroid?.requestFullscreen?.();
+const originalRefresh=window.veraRefreshReminder;window.veraRefreshReminder=()=>{originalRefresh();const r=reminderState();if(nativeCalls())$('reminderState').textContent+=' · 全螢幕：'+(r.fullAllowed?'系統允許':'未授權')+' · '+(r.fullscreen?'已啟用':'未啟用');syncNativeTasks()};
+function syncNativeTasks(){if(!window.VeraAndroid?.syncTaskReminders||!token())return;const r=reminderState();if(!r.notifications)return;const fired=new Set(String(r.firedTasks||'').split('|'));let changed=false;for(const t of tasks){if(fired.has(t.id+":"+Date.parse(t.due))&&!t.notified){t.notified=true;changed=true}}if(changed)write('tasks',tasks);const q=tasks.filter(t=>!t.done&&!t.notified&&t.due&&Number.isFinite(Date.parse(t.due))).map(t=>({id:t.id,at:Date.parse(t.due)}));const raw=JSON.stringify(q);if(raw!==lastTaskSync){if(window.VeraAndroid.syncTaskReminders(raw))lastTaskSync=raw}}
+let lastTaskSync=null;
+function renderNativeLog(){const box=$('nativeCallLog');box.replaceChildren();const log=reminderState().log||[];const names={opened:'已開啟接聽畫面',declined:'已拒絕',missed:'未接',quiet:'勿擾略過',blocked:'通知未授權',busy:'其他來電進行中'};if(!log.length){box.textContent='尚無主動聯繫紀錄';return;}for(const e of log){const d=document.createElement('div');d.className='entry';d.textContent=new Date(e.at).toLocaleString('zh-TW')+' · '+(e.kind==='test'?'測試':e.kind?.startsWith('task:')?'工作提醒':'定時彙報')+' · '+(names[e.state]||e.state);box.append(d)}}
+$('clearCallLog').onclick=()=>{if(confirm('清除本機來電紀錄？')){window.VeraAndroid?.clearCallLog?.();renderNativeLog()}};
+let meterCtx=null,meterFrame=0;
+function startMeter(s){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;meterCtx=new C();const a=meterCtx.createAnalyser();a.fftSize=256;meterCtx.createMediaStreamSource(s).connect(a);const data=new Uint8Array(a.fftSize);const bars=[...document.querySelectorAll('.wave i')];const tick=()=>{if(!meterCtx)return;a.getByteTimeDomainData(data);let sum=0;for(const v of data)sum+=(v-128)**2;const amp=Math.min(1,Math.sqrt(sum/data.length)/25);bars.forEach((b,i)=>{b.style.animation='none';b.style.height=(5+amp*(15+25*Math.abs(Math.sin(i*1.3+performance.now()/200))))+'px'});meterFrame=requestAnimationFrame(tick)};meterCtx.resume().catch(()=>{});tick()}catch{}}
+function stopMeter(){cancelAnimationFrame(meterFrame);if(meterCtx){meterCtx.close().catch(()=>{});meterCtx=null;}document.querySelectorAll('.wave i').forEach(b=>{b.style.height='';b.style.animation=''})}
+$('speaker').onclick=()=>{const on=$('speaker').textContent==='擴音';if(window.VeraAndroid?.setSpeaker?.(on))$('speaker').textContent=on?'關閉擴音':'擴音';else alert('音訊路由由手機系統管理，請使用系統音量或藍牙設定。')};
+$('sendTyped').onclick=()=>{const t=$('typedMessage').value.trim();if(!t||dc?.readyState!=='open')return;const id='item_'+crypto.randomUUID().replaceAll('-','');send({type:'conversation.item.create',item:{id,type:'message',role:'user',content:[{type:'input_text',text:t}]}});entry('你',t,id);$('typedMessage').value='';send({type:'response.create'})};
+$('typedMessage').onkeydown=e=>{if(e.key==='Enter'){$('sendTyped').click();e.preventDefault()}};
+let activeModel='';const countedResponses=new Set();
+const voicePrices = {
+ 'gpt-realtime':[4,16,32,64,.4], 'gpt-realtime-2025-08-28':[4,16,32,64,.4],
+ 'gpt-realtime-1.5':[4,16,32,64,.4], 'gpt-realtime-2.1':[4,24,32,64,.4],
+ 'gpt-realtime-2.1-mini':[.6,2.4,10,20,.3]
+};
+function recordUsage(u,id){
+ if(id&&countedResponses.has(id))return;
+ if(id)countedResponses.add(id);
+ const totals=read('usage',{seconds:0,input:0,output:0});
+ totals.input=(Number(totals.input)||0)+(Number(u.input_tokens)||0);
+ totals.output=(Number(totals.output)||0)+(Number(u.output_tokens)||0);
+ const i=u.input_token_details,o=u.output_token_details,rates=voicePrices[activeModel];
+ if(rates&&i&&o){
+  const [textIn,textOut,audioIn,audioOut,cache]=rates;
+  const n=v=>Math.max(0,Number(v)||0);
+  const ct=Math.min(n(i.text_tokens),n(i.cached_tokens_details?.text_tokens));
+  const ca=Math.min(n(i.audio_tokens),n(i.cached_tokens_details?.audio_tokens));
+  const cost=((n(i.text_tokens)-ct)*textIn+(n(i.audio_tokens)-ca)*audioIn+(ct+ca)*cache+
+              n(o.text_tokens)*textOut+n(o.audio_tokens)*audioOut)/1e6;
+  totals.estimatedUSD=(Number(totals.estimatedUSD)||0)+cost;
+  totals.pricedResponses=(Number(totals.pricedResponses)||0)+1;
+ }else totals.unpricedResponses=(Number(totals.unpricedResponses)||0)+1;
+ write('usage',totals);showUsage();
+}
+function showUsage(){const u=read('usage',{seconds:0,input:0,output:0});const info='本機累計 '+Math.round((Number(u.seconds)||0)/60)+' 分鐘 · API 回報輸入 '+(u.input||0)+' / 輸出 '+(u.output||0)+' tokens'+(u.pricedResponses?' · 已取得明細的語音回覆估計 USD '+Number(u.estimatedUSD||0).toFixed(3):' · 尚無可計價的明細')+'（非帳單，不含摘要、轉錄、未知模型及缺失資料）';text('usageNote',info);text('usageSettings',info)}
+$('callLimit').value=String(read('callLimit',0));$('saveCallLimit').onclick=()=>{const n=Number($('callLimit').value);if(!Number.isFinite(n)||n<0||n>120){alert('請輸入 0 至 120 分鐘');return;}write('callLimit',Math.floor(n));alert('已儲存單次通話上限')};
+async function proposeMemory(summary,manual=true){const m=read('assistantProfile',{});if(manual&&!confirm('將本機記憶與目前摘要傳送給 AI 整理？整理結果需確認才會儲存。'))return;const b=$('organizeMemory');if(b.disabled)return;b.disabled=true;try{const j=await api('/api/assistant/organize',{mode:'memory',data:JSON.stringify({memory:m.memory||'',summary:summary||''})});if(confirm('確認以此內容更新本機記憶？\n'+j.text)){m.memory=j.text.slice(0,4000);write('assistantProfile',m);loadProfile()}}catch(e){alert(e.message)}finally{b.disabled=false}}
+$('organizeMemory').onclick=()=>proposeMemory($('summaryText').value,true);
+$('reviseTasks').onclick=async()=>{if(!rows.length||busy||summaryBusy)return;if(!confirm('讓 AI 比對這次對話及現有待辦，提出修改或完成建議？'))return;const btn=$('reviseTasks');btn.disabled=true;try{const j=await api('/api/tasks/revise',{transcript:rows.map(x=>x.role+'：'+x.text).join('\n'),tasks:tasks.filter(t=>!t.done).slice(0,100).map(t=>({id:t.id,title:t.title,priority:t.priority}))});let count=0;for(const a of j.changes||[]){const t=tasks.find(t=>t.id===a.id&&!t.done);if(!t)continue;const desc=a.action==='complete'?'標記完成：'+t.title:'修改：'+t.title+' → '+a.title;if(confirm(desc+'\n理由：'+a.reason)){if(a.action==='complete')t.done=true;else if(a.action==='edit'&&a.title)t.title=a.title.slice(0,500);else continue;count++}}saveTasks();renderTasks();alert('已確認更新 '+count+' 項工作')}catch(e){alert(e.message)}finally{btn.disabled=false}};
+$('deskBrief').onclick=async()=>{const b=$('deskBrief');if(!confirm('將目前未完成的工作及提醒時間交給 AI 產生彙報？'))return;b.disabled=true;try{const j=await api('/api/assistant/organize',{mode:'brief',data:JSON.stringify(tasks.filter(t=>!t.done).slice(0,100).map(t=>({title:t.title,priority:t.priority,due:t.due}))),now:new Date().toISOString()});const d=document.createElement('dialog');d.className='desk-dialog';const h=document.createElement('h2');h.textContent='AI 工作彙報';const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=j.text;const close=document.createElement('button');close.textContent='關閉';close.onclick=()=>d.close();const shareBtn=document.createElement('button');shareBtn.className='secondary';shareBtn.textContent='分享';shareBtn.onclick=()=>share(j.text);d.append(h,p,shareBtn,close);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()}catch(e){alert(e.message)}finally{b.disabled=false}};
+$('backup').onclick=()=>{if(confirm('備份包含私人工作及通話資料；請儲存到安全位置，不含登入憑證。')){const raw=JSON.stringify({format:'vera-backup-1',tasks,histories,notes:read('notes',''),assistantProfile:read('assistantProfile',{}),usage:read('usage',{}),callLimit:read('callLimit',0)});if(window.VeraAndroid?.exportBackup)window.VeraAndroid.exportBackup(raw);else{const a=document.createElement('a');a.download='VERA-backup.json';const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}};
+$('restore').onclick=()=>{if(window.VeraAndroid?.importBackup)window.VeraAndroid.importBackup();else $('restoreFile').click()};
+window.veraRestoreBackup=raw=>{try{const o=JSON.parse(raw);if(o.format!=='vera-backup-1'||!Array.isArray(o.tasks)||!Array.isArray(o.histories)||!o.tasks.every(t=>t&&typeof t.title==='string')||!o.histories.every(h=>h&&Array.isArray(h.rows)))throw Error('不支援的備份格式');if(!confirm('以備份取代目前工作、通話與筆記？'))return;tasks=o.tasks.slice(0,200).map(t=>({id:crypto.randomUUID(),title:t.title.slice(0,500),priority:['high','normal','low'].includes(t.priority)?t.priority:'normal',due:typeof t.due==='string'?t.due:'',done:!!t.done,notified:!!t.notified}));histories=o.histories.slice(0,50).map(h=>({id:String(h.id),at:String(h.at||''),source:['cloud','local'].includes(h.source)?h.source:'manual',topic:String(h.topic||''),summary:String(h.summary||''),rows:h.rows.filter(r=>r&&typeof r.text==='string').map(r=>({role:String(r.role),text:r.text}))}));write('tasks',tasks);write('history',histories);write('notes',String(o.notes||''));write('assistantProfile',o.assistantProfile&&typeof o.assistantProfile==='object'?o.assistantProfile:{});write('usage',{seconds:Number(o.usage?.seconds)||0,input:Number(o.usage?.input)||0,output:Number(o.usage?.output)||0,estimatedUSD:Number(o.usage?.estimatedUSD)||0,pricedResponses:Number(o.usage?.pricedResponses)||0,unpricedResponses:Number(o.usage?.unpricedResponses)||0});write('callLimit',Math.max(0,Math.min(120,Number(o.callLimit)||0)));$('callLimit').value=String(read('callLimit',0));$('notes').value=read('notes','');loadProfile();renderTasks();renderHistory();showUsage();lastTaskSync=null;syncNativeTasks();alert('已還原本機資料')}catch(e){alert(e.message)}};
+$('restoreFile').onchange=async()=>{try{const f=$('restoreFile').files[0];if(!f||f.size>3000000)throw Error('備份檔過大或未選擇');window.veraRestoreBackup(await f.text())}catch(e){alert(e.message)}finally{$('restoreFile').value=''}};
+$('checkUpdate').onclick=()=>page('cloud');
+loadCallRules();showUsage();syncNativeTasks();
+
+async function verifyLogin(automatic=false){
+ if(verifying)return;
+ const value=token();if(!value){page('settings');text('testStatus','請輸入 VERA 連線憑證');return}
+ const my=++loginEpoch;verifying=true;$('test').disabled=true;$('token').disabled=true;
+ connectionState('連線中');text('testStatus',automatic?'正在自動連線…':'驗證中…');
+ try{
+  const r=await api('/api/status',{});
+  if(my!==loginEpoch)return;
+  let saved=false;
+  if(window.VeraAndroid?.saveVerifiedLogin){try{saved=window.VeraAndroid.saveVerifiedLogin(value)}catch{}}
+  text('testStatus',r.configured?(saved?'已驗證並安全記住登入，下次自動連線。':'憑證正確；本次已連線，尚未永久儲存。'):'憑證正確，但後端尚未設定 OpenAI 金鑰。');
+  connectionState(r.configured?'後端已驗證':'金鑰未設定',r.configured);if(r.configured){page('home');text('status','VERA 已連線，準備就緒');syncNativeTasks();}
+ }catch(e){
+  if(my!==loginEpoch)return;
+  if(e.status===401){try{window.VeraAndroid?.clearVerifiedLogin?.()}catch{}$('token').value='';}
+  connectionState('尚未連線');page('settings');text('testStatus',e.status===401?'連線憑證已失效，請重新輸入。':'連線未成功：'+e.message);
+ }finally{if(my===loginEpoch){verifying=false;$('test').disabled=false;$('token').disabled=false;window.veraReadReminder();}}
+}
+$('test').onclick=()=>verifyLogin(false);
+$('forget').onclick=()=>{window.VeraAndroid?.cancelAllReminders?.();lastTaskSync=null;deferredReminder='';connectionState('尚未驗證');loginEpoch++;verifying=false;$('test').disabled=false;$('token').disabled=false;if(busy)stop();$('token').value='';let cleared=true;try{if(window.VeraAndroid?.clearVerifiedLogin)cleared=window.VeraAndroid.clearVerifiedLogin()}catch{cleared=false}text('testStatus',cleared?'已登出並清除儲存憑證':'本機憑證清除失敗，請至 Android 設定清除 APP 資料。');};
+$('clear').onclick=()=>{if(confirm('永久清除本機所有通話、記事及任務？')){for(const k of ['history','tasks','notes','assistantProfile','usage','callLimit','workOutbox','activeCall']){localStorage.removeItem('vera.'+k);localStorage.removeItem('vera.private.'+k)}window.veraLocalClear?.();histories=[];tasks=[];window.VeraAndroid?.clearCallLog?.();window.VeraAndroid?.cancelAllReminders?.();lastTaskSync=null;deferredReminder='';loadProfile();$('notes').value='';renderHistory();renderTasks()}};
+try{if(window.VeraAndroid?.loadVerifiedLogin)$('token').value=window.VeraAndroid.loadVerifiedLogin()||''}catch{}
+if(token()){page('home');verifyLogin(true)}else page('settings');
+window.veraReadReminder();
+</script><script src="/assets/vera-cloud.js"></script></body></html>

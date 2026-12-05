@@ -1,0 +1,6 @@
+# Booking + VERA phase 1 — draft
+Preserve public Booking root and POST /submit-appointment, request/response and existing mail environment settings. Existing endpoint sends notification email, not confirmed calendar booking.
+VERA_INTEGRATION_ENABLED=true opts into the isolated WSGI application; leave disabled until all source files are imported and tested. Private AIrobot endpoint POST /api/vera/airobot/generate requires VERA owner auth, rate limit and configured VERA_INTEGRATED_ROBOT_MODEL. Original AIrobot remains independent.
+Source: Publish-Task/vera-mvp snapshot 027437b17db9b4e00808803abf86290ee28aff4a.
+Before production: mount fresh 1 GB disk /var/data; set VERA_PUSH_DB=/var/data/vera-push.sqlite3; securely provision VERA_ACCESS_TOKEN, VERA_DATA_KEY, OPENAI_API_KEY, VERA_WORK_TOKEN_SHA256 and Firebase credentials. No old test data migration required. Verify fresh schema, backup and release gate (do not apply legacy migration gate blindly), Android APK, bridge/plugin URL, FCM, voice, tasks, memory, and authenticated AI calls. Do not activate duplicate schedulers. Keep old VERA available until successful cutover; retire old disk and service only afterwards.
+Phase 2: firm knowledge base, public receptionist security, explicit booking confirmation and real availability/calendar workflow; never expose private VERA data.

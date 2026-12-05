@@ -1,0 +1,21 @@
+name: Booking and VERA integration checks
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile app.py integration_gateway.py integration_robot.py gunicorn.conf.py vera_*.py
+      - run: python -m unittest -v test_integration_gateway test_vera_push test_vera_cloud test_vera_work test_vera_autowork test_vera_preupgrade test_vera_release_gate
+      - run: python -m unittest -v test_vera_integration_real
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test_vera_backup.mjs sites/vera-bridge/worker.test.mjs
+      - run: node --check vera_cloud_ui.js && node --check vera_v3_ui.js
