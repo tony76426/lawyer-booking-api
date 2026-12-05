@@ -31,3 +31,34 @@ class RealIntegrationTests(unittest.TestCase):
                     self.assertTrue(response.json["success"])
                     self.assertIn(response.headers.get("Access-Control-Allow-Origin"), (origin, "*"))
                 self.assertEqual(smtp.return_value.__enter__.return_value.send_message.call_count, 3)
+
+    def test_latest_apk_uses_the_newest_official_build(self):
+        import vera_app
+
+        asset_names = ("VERA-Nexus.apk", "VERA-Nexus.apk.sha256", "vera-release.json")
+
+        def release(version, run, attempt, *, assets=asset_names, draft=False, prerelease=False):
+            return {
+                "tag_name": f"vera-nexus-v{version}-fcm-{run}-r{attempt}",
+                "body": "Firebase client config embedded.",
+                "draft": draft,
+                "prerelease": prerelease,
+                "assets": [{"name": name} for name in assets],
+            }
+
+        legacy = release("0.2.1", 26, 2, assets=("VERA-Nexus.apk",), prerelease=True)
+        draft = release("0.4.0", 46, 1, draft=True)
+        prerelease = release("0.4.0", 45, 1, prerelease=True)
+        missing_manifest = release("0.4.0", 44, 1, assets=("VERA-Nexus.apk",))
+        official = release("0.3.6", 43, 2)
+        for releases, expected in (
+            ([missing_manifest, draft, legacy, prerelease], legacy),
+            ([release("0.3.6", 43, 1), legacy, draft, official], official),
+        ):
+            with self.subTest(expected=expected["tag_name"]), patch.object(vera_app, "_apk_release", (0, None)), \
+                    patch.object(vera_app.requests, "get") as github:
+                github.return_value.json.return_value = releases
+                result = vera_app.app.test_client().get("/api/apk/latest")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.json["tag"], expected["tag_name"])
+                self.assertTrue(result.json["url"].endswith("/" + expected["tag_name"] + "/VERA-Nexus.apk"))
