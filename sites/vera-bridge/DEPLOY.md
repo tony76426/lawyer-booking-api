@@ -1,0 +1,3 @@
+# VERA production bridge cutover
+
+Deploy worker.mjs to the existing private VERA Nexus work-center Site (not the isolated QA Site). Set VERA_API_ORIGIN=https://lawyer-booking-api.onrender.com. Keep VERA_SITE_OWNER_ID and VERA_WORK_TOKEN in the Site secret store; never commit or print values. Verify SHA-256 of the existing source token matches Booking VERA_WORK_TOKEN_SHA256 without disclosing either. Keep VERA_DATA_KEY unchanged. Verify /health, authenticated list_tasks, then an explicitly authorized task and call. GitHub/Render deployment alone does not deploy the hosted Site. Never fall back to the suspended service or send bearer credentials to another origin. Roll back only to a validated revision with the correct Booking origin.
