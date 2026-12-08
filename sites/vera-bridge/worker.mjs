@@ -1,4 +1,33 @@
-const origin = 'https://publish-task.onrender.com';
+const BOOKING_ORIGIN = 'https://lawyer-booking-api.onrender.com';
+// Restrict bearer credentials to the approved production origin; never follow redirects.
+function apiOrigin(env) {
+  const value = env.VERA_API_ORIGIN ?? BOOKING_ORIGIN;
+  if (value !== BOOKING_ORIGIN && value !== BOOKING_ORIGIN + '/') throw Error('VERA_API_ORIGIN_INVALID');
+  return BOOKING_ORIGIN;
+}
+const diagnosticMessages = Object.freeze({
+  WORK_SOURCE_UNCONFIGURED:'工作來源認證尚未設定',
+  DATA_KEY_UNAVAILABLE:'雲端資料金鑰尚未可用',
+  DATA_UNLOCK_FAILED:'雲端資料無法解鎖',
+  STORAGE_UNCONFIGURED:'持久化資料庫尚未設定',
+  FCM_UNCONFIGURED:'Firebase 發送尚未設定'
+});
+const statusMessages = Object.freeze({
+  401:'工作來源認證失敗',403:'操作未授權，請檢查擁有人來電授權',
+  404:'工作或 API 路由不存在',409:'工作狀態衝突',429:'請求過於頻繁',
+  503:'後端服務或必要設定尚未就緒'
+});
+async function describeFailure(response) {
+  let detail;
+  if (response.status === 503 && (response.headers.get('content-type') || '').includes('application/json')) {
+    try {
+      const data = await response.json();
+      if (typeof data?.code === 'string' && Object.hasOwn(diagnosticMessages,data.code)) detail = diagnosticMessages[data.code];
+    } catch { /* Never forward untrusted upstream bodies. */ }
+  }
+  return 'VERA 工作 API 回傳 HTTP ' + response.status + '：' +
+    (detail ?? statusMessages[response.status] ?? '工作 API 請求失敗');
+}
 const root = '/api/v1/work';
 const tool = (name, description, properties, required, readOnlyHint = false, destructiveHint = false) => ({
   name, description, inputSchema: {type:'object', properties, required, additionalProperties:false},
@@ -98,15 +127,17 @@ export default {
     const args = params.arguments ?? {};
     if (!args || typeof args !== 'object' || Array.isArray(args)) return toolReply(id,'工具參數無效。',true);
     try {
+      const origin = apiOrigin(env);
       const [target, method, body] = route(params.name, args);
       const response = await fetch(origin + root + target,{
         method,headers:{Authorization:'Bearer '+env.VERA_WORK_TOKEN,'Content-Type':'application/json'},
         body:body === undefined ? undefined : JSON.stringify(body),redirect:'error',
         signal:AbortSignal.timeout(12000)
       });
-      if (!response.ok) return toolReply(id,'VERA 工作 API 回傳 HTTP '+response.status,true);
+      if (!response.ok) return toolReply(id,await describeFailure(response),true);
       return toolReply(id,await response.json());
     } catch (error) {
+      if (error.message === 'VERA_API_ORIGIN_INVALID') return toolReply(id,'VERA_API_ORIGIN 設定無效；僅允許正式 Booking HTTPS 後端。',true);
       if (['工作 ID 無效','結果游標無效','接續工作識別碼無效','來電時間無效'].includes(error.message)) return toolReply(id,error.message,true);
       return toolReply(id,'目前無法連到 VERA 工作 API。',true);
     }

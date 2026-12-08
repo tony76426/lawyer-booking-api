@@ -216,6 +216,18 @@ def install_work_routes(app, owner_guard, throttle):
 
     @app.errorhandler(WorkError)
     def work_error(error):
+        # Stable diagnostic codes; do not log credentials, request bodies or private data.
+        codes = {
+            "外部工作來源尚未設定": "WORK_SOURCE_UNCONFIGURED",
+            "雲端資料金鑰尚未可用": "DATA_KEY_UNAVAILABLE",
+            "雲端資料無法解鎖": "DATA_UNLOCK_FAILED",
+            "雲端工作需要已設定的持久化資料庫": "STORAGE_UNCONFIGURED",
+            "Firebase 發送尚未設定": "FCM_UNCONFIGURED",
+        }
+        code = codes.get(error.message) if error.status == 503 else None
+        if code:
+            app.logger.warning("VERA work unavailable: %s", code)
+            return jsonify(error=error.message, code=code), error.status
         return jsonify(error=error.message), error.status
 
     @app.route("/api/v1/work/tasks", methods=["POST", "GET"])
