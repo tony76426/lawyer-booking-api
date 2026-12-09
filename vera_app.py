@@ -139,18 +139,24 @@ def latest_apk():
         response = requests.get("https://api.github.com/repos/tony76426/Publish-Task/releases",
                                 params={"per_page": 12}, timeout=4)
         response.raise_for_status()
-        releases = response.json()
-        result = None
-        for release in releases:
+        releases = []
+        for release in response.json():
             tag = release.get("tag_name", "")
-            if not re.fullmatch(r"vera-nexus-v0\.2\.1-fcm-[0-9]+-r[0-9]+", tag) or release.get("draft"):
+            match = re.fullmatch(r"vera-nexus-v([0-9]+\.[0-9]+\.[0-9]+)-fcm-([0-9]+)-r([0-9]+)", tag)
+            if not match or release.get("draft"):
                 continue
-            asset = next((asset for asset in release.get("assets", []) if asset.get("name") == "VERA-Nexus.apk"), None)
-            if asset:
-                result = {"version": "0.2.1", "tag": tag,
-                          "android_firebase": (release.get("body") or "").startswith("Firebase client config embedded."),
-                          "url": "https://github.com/tony76426/Publish-Task/releases/download/"+tag+"/VERA-Nexus.apk"}
-                break
+            version, run, attempt = match.groups()
+            names = {asset.get("name") for asset in release.get("assets", [])}
+            firebase = (release.get("body") or "").startswith("Firebase client config embedded.")
+            if "VERA-Nexus.apk" not in names:
+                continue
+            if version != "0.2.1" and (release.get("prerelease") or not firebase or
+                                       not {"VERA-Nexus.apk.sha256", "vera-release.json"} <= names):
+                continue
+            rank = (tuple(map(int, version.split("."))), int(run), int(attempt))
+            releases.append((rank, {"version": version, "tag": tag, "android_firebase": firebase,
+                                    "url": "https://github.com/tony76426/Publish-Task/releases/download/" + tag + "/VERA-Nexus.apk"}))
+        result = max(releases, key=lambda release: release[0])[1] if releases else None
     except Exception:
         result = None
     _apk_release = (now + (120 if result else 30), result)
